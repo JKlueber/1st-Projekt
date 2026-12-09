@@ -65,11 +65,11 @@ public class ArriveDemo : MonoBehaviour
                                     maxAccel, maxSpeed, targetRadius, slowRadius, timeToTarget);
 
         // Euler integration
+        arriver.position += arriver.velocity * dt;
         arriver.velocity += a * dt;
         if (arriver.velocity.sqrMagnitude > maxSpeed * maxSpeed)
             arriver.velocity = arriver.velocity.normalized * maxSpeed;
         arriver.velocity.y = 0f;
-        arriver.position += arriver.velocity * dt;
         arriver.SyncView();
 
         if (stopWhenArrived)

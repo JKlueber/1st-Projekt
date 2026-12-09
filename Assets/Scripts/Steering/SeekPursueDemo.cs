@@ -99,11 +99,11 @@ public class SeekPursueDemo : MonoBehaviour
 
     void Integrate(Particle p, Vector3 accel, float dt)
     {
+        p.position += p.velocity * dt;
         p.velocity += accel * dt;
         if (p.velocity.sqrMagnitude > maxSpeed * maxSpeed)
             p.velocity = p.velocity.normalized * maxSpeed;
         p.velocity.y = 0f;
-        p.position += p.velocity * dt;
     }
 
     // ---------------- helpers ----------------

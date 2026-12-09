@@ -9,7 +9,7 @@ using UnityEngine;
 /// Attach to an empty GameObject. Optionally assign a small sphere prefab;
 /// otherwise a primitive sphere is created for each particle.
 /// </summary>
-public class CubeParticleSystem : MonoBehaviour
+public class CubeParticleSystemDemo : MonoBehaviour
 {
     [Header("Emitter")]
     public Vector3 emitterPosition = new Vector3(0f, 5f, 0f);
@@ -74,9 +74,9 @@ public class CubeParticleSystem : MonoBehaviour
             // acceleration = gravity + force / mass
             Vector3 acceleration = gravity + windForce / p.mass;
 
-            // Euler: velocity first, then position (with collision handling)
-            p.velocity += acceleration * dt;
+            // Euler: position first, then velocity (with collision handling)
             CollisionUtils.StepInBox(ref p.position, ref p.velocity, dt, min, max, restitution);
+            p.velocity += acceleration * dt;
 
             p.SyncView();
         }

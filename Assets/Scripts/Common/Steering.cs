@@ -40,9 +40,8 @@ public static class Steering
         float distance = Flat(targetPos - pos).magnitude;
         float speed = vel.magnitude;
 
-        float prediction = speed <= distance / maxPrediction
-            ? maxPrediction
-            : distance / speed;
+        float prediction = distance / maxSpeed;
+        if (prediction > maxPrediction) prediction = maxPrediction;
 
         Vector3 predicted = targetPos + targetVel * prediction;
         return Seek(pos, predicted, maxAccel);
@@ -60,7 +59,7 @@ public static class Steering
         Vector3 dir = Flat(targetPos - pos);
         float distance = dir.magnitude;
 
-        if (distance < targetRadius) return Flat(-vel) / timeToTarget; // brake
+        if (distance < targetRadius) return Vector3.zero; //Flat(-vel) / timeToTarget; // brake
 
         float targetSpeed = distance > slowRadius
             ? maxSpeed
