@@ -1,11 +1,16 @@
 using UnityEngine;
 
 /// <summary>
-/// Part A.2: Seek & Pursue steering behaviours in 2D (XZ plane, top-down view).
+/// Part A.2 + A.3 (moving target): Seek, Pursue and Arrive steering behaviours in 2D
+/// (XZ plane, top-down view).
 ///
 /// A target particle moves along a straight line (plain translation, no dynamics).
-/// Two particles start from the same point: one SEEKS the target (aims at its current
-/// position), the other PURSUES it (aims at its predicted future position).
+/// Three particles start from the same point:
+///   - SEEKER  (blue)   aims at the target's current position
+///   - PURSUER (green)  aims at the target's predicted future position
+///   - ARRIVER (yellow) aims at the target's current position but brakes inside
+///                      slowRadius, so it settles next to the target instead of
+///                      overshooting it
 /// Followers are integrated with simple Euler:
 ///     velocity += acceleration * dt   (clipped to maxSpeed)
 ///     position += velocity * dt
@@ -26,6 +31,12 @@ public class SeekPursueDemo : MonoBehaviour
     public float maxSpeed = 5f;
     public float maxPrediction = 2f;
 
+    [Header("Arrive (follower that arrives at the moving target)")]
+    public bool useArriver = true;
+    public float targetRadius = 0.1f;
+    public float slowRadius = 4f;
+    public float timeToTarget = 0.3f;
+
     [Header("Simulation")]
     public float duration = 12f;
 
@@ -35,7 +46,7 @@ public class SeekPursueDemo : MonoBehaviour
     public float cameraHeight = 25f;
     public bool createGround = true;
 
-    Particle target, seeker, pursuer;
+    Particle target, seeker, pursuer, arriver;
     float elapsed;
     bool running = true;
 
@@ -44,6 +55,8 @@ public class SeekPursueDemo : MonoBehaviour
         target  = MakeParticle(targetStart, targetVelocity, Color.red, "Target");
         seeker  = MakeParticle(followersStart, Vector3.zero, Color.blue, "Seeker");
         pursuer = MakeParticle(followersStart, Vector3.zero, Color.green, "Pursuer");
+        if (useArriver)
+            arriver = MakeParticle(followersStart, Vector3.zero, Color.yellow, "Arriver");
 
         if (setupTopDownCamera) SetupCamera();
         if (createGround) CreateGround();
@@ -70,9 +83,18 @@ public class SeekPursueDemo : MonoBehaviour
                                           maxAccel, maxSpeed, maxPrediction);
         Integrate(pursuer, aPursue, dt);
 
+        // Arrive: like Seek, but decelerates inside slowRadius (moving target)
+        if (useArriver)
+        {
+            Vector3 aArrive = Steering.Arrive(arriver.position, arriver.velocity, target.position,
+                                              maxAccel, maxSpeed, targetRadius, slowRadius, timeToTarget);
+            Integrate(arriver, aArrive, dt);
+        }
+
         target.SyncView();
         seeker.SyncView();
         pursuer.SyncView();
+        if (useArriver) arriver.SyncView();
     }
 
     void Integrate(Particle p, Vector3 accel, float dt)
