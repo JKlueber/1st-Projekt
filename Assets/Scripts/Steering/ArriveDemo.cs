@@ -62,7 +62,7 @@ public class ArriveDemo : MonoBehaviour
         if (elapsed >= duration) { running = false; return; }
 
         Vector3 a = Steering.Arrive(arriver.position, arriver.velocity, target.position,
-                                    maxAccel, maxSpeed, targetRadius, slowRadius, timeToTarget);
+                                    maxAccel, maxSpeed, targetRadius, slowRadius, dt);
 
         // Euler integration
         arriver.position += arriver.velocity * dt;

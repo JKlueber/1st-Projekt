@@ -38,7 +38,6 @@ public static class Steering
                                  float maxAccel, float maxSpeed, float maxPrediction = 2f)
     {
         float distance = Flat(targetPos - pos).magnitude;
-        float speed = vel.magnitude;
 
         float prediction = distance / maxSpeed;
         if (prediction > maxPrediction) prediction = maxPrediction;
@@ -54,7 +53,7 @@ public static class Steering
     public static Vector3 Arrive(Vector3 pos, Vector3 vel, Vector3 targetPos,
                                  float maxAccel, float maxSpeed,
                                  float targetRadius, float slowRadius,
-                                 float timeToTarget = 0.1f)
+                                 float dt)
     {
         Vector3 dir = Flat(targetPos - pos);
         float distance = dir.magnitude;
@@ -66,7 +65,7 @@ public static class Steering
             : maxSpeed * distance / slowRadius;
 
         Vector3 desiredVel = dir.normalized * targetSpeed;
-        Vector3 accel = (desiredVel - Flat(vel)) / timeToTarget;
+        Vector3 accel = (desiredVel - Flat(vel)) / dt;
         return Clip(accel, maxAccel);
     }
 }
