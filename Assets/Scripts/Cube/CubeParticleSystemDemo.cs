@@ -75,8 +75,7 @@ public class CubeParticleSystemDemo : MonoBehaviour
             Vector3 acceleration = gravity + windForce / p.mass;
 
             // Euler: position first, then velocity (with collision handling)
-            CollisionUtils.StepInBox(ref p.position, ref p.velocity, dt, min, max, restitution);
-            p.velocity += acceleration * dt;
+            CollisionUtils.StepInBox(ref p.position, ref p.velocity, dt, min, max, restitution, acceleration);
 
             p.SyncView();
         }

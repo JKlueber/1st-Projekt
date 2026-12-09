@@ -1,3 +1,4 @@
+using System.Numerics;
 using UnityEngine;
 
 /// <summary>
@@ -22,7 +23,8 @@ public static class CollisionUtils
     /// faces of the box [min, max]. Updates pos and vel in place.
     /// </summary>
     public static void StepInBox(ref Vector3 pos, ref Vector3 vel, float dt,
-                                 Vector3 min, Vector3 max, float restitution)
+                                 Vector3 min, Vector3 max, float restitution, 
+                                 float accl)
     {
         float remaining = dt;
 
@@ -61,6 +63,8 @@ public static class CollisionUtils
 
             // Keep the particle exactly on/inside the wall (avoids numerical drift)
             pos[hitAxis] = hitSign > 0f ? max[hitAxis] - Eps : min[hitAxis] + Eps;
+
+            vel += accl * remaining; // continue the step with the remaining time
         }
     }
 
