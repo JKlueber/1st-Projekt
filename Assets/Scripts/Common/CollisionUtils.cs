@@ -24,7 +24,7 @@ public static class CollisionUtils
     /// </summary>
     public static void StepInBox(ref Vector3 pos, ref Vector3 vel, float dt,
                                  Vector3 min, Vector3 max, float restitution, 
-                                 float accl)
+                                 Vector3 accl)
     {
         float remaining = dt;
 
