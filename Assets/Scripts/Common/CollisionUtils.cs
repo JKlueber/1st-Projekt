@@ -27,6 +27,7 @@ public static class CollisionUtils
                                  Vector3 accl)
     {
         float remaining = dt;
+        float timeAfterLastHit = dt;
 
         for (int i = 0; i < MaxBounces && remaining > 0f; i++)
         {
@@ -64,8 +65,11 @@ public static class CollisionUtils
             // Keep the particle exactly on/inside the wall (avoids numerical drift)
             pos[hitAxis] = hitSign > 0f ? max[hitAxis] - Eps : min[hitAxis] + Eps;
 
-            vel += accl * remaining; // continue the step with the remaining time
+            timeAfterLastHit = remaining;
         }
+
+        // Velocity update with the time that is left after the last collision
+        vel += accl * timeAfterLastHit;
     }
 
     // ------------------------------------------------------------------
