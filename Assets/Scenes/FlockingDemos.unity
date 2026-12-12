@@ -257,7 +257,7 @@ GameObject:
   - component: {fileID: 1273787685}
   - component: {fileID: 1273787684}
   m_Layer: 0
-  m_Name: GameObject (1)
+  m_Name: FlockingDemo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -292,9 +292,6 @@ MonoBehaviour:
   predatorRadius: 7
   predatorWeight: 4
   birdScale: {x: 0.3, y: 0.5, z: 0.3}
-  setupCamera: 1
-  cameraPosition: {x: 0, y: 14, z: -38}
-  createGround: 1
 --- !u!4 &1273787685
 Transform:
   m_ObjectHideFlags: 0

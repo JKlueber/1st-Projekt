@@ -15,6 +15,7 @@ public class CubeParticleSystemDemo : MonoBehaviour
     public Vector3 emitterPosition = new Vector3(0f, 5f, 0f);
     public float particlesPerSecond = 50f;
     public int maxParticles = 500;
+    public float particleScale = 0.25f;
     public float lifetime = 15f;
     public Vector2 speedRange = new Vector2(2f, 8f);
 
@@ -32,10 +33,7 @@ public class CubeParticleSystemDemo : MonoBehaviour
     public Vector3 cubeCenter = new Vector3(0f, 5f, 0f);
     public float cubeSize = 10f;
     [Range(0f, 1f)] public float restitution = 0.7f;
-
-    [Header("Rendering")]
-    public GameObject particlePrefab;
-    public float particleScale = 0.25f;
+    
 
     readonly List<Particle> particles = new List<Particle>();
     float spawnAccumulator;
@@ -111,16 +109,11 @@ public class CubeParticleSystemDemo : MonoBehaviour
     Transform CreateView()
     {
         GameObject go;
-        if (particlePrefab != null)
-        {
-            go = Instantiate(particlePrefab, transform);
-        }
-        else
-        {
-            go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            Destroy(go.GetComponent<Collider>()); // no Unity physics
-            go.transform.SetParent(transform);
-        }
+
+        go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        Destroy(go.GetComponent<Collider>()); // no Unity physics
+        go.transform.SetParent(transform);
+    
         go.transform.localScale = Vector3.one * particleScale;
         return go.transform;
     }

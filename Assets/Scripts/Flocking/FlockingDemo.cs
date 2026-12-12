@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Part A.4: Bird flocking (Reynolds boids) in 3D.
+/// Part A.4: Bird flocking in 3D.
 ///
 /// Every bird applies three steering rules to its neighbours:
 ///   - SEPARATION: steer away from birds that are too close
@@ -56,9 +56,6 @@ public class FlockingDemo : MonoBehaviour
 
     [Header("Rendering")]
     public Vector3 birdScale = new Vector3(0.3f, 0.5f, 0.3f);
-    public bool setupCamera = true;
-    public Vector3 cameraPosition = new Vector3(0f, 14f, -38f);
-    public bool createGround = true;
 
     readonly List<Particle> birds = new List<Particle>();
     Particle predator;
@@ -90,9 +87,6 @@ public class FlockingDemo : MonoBehaviour
             predator.view = MakeView("Predator", MakeMaterial(Color.red), birdScale * 2f);
             predator.SyncView();
         }
-
-        if (setupCamera) SetupCamera();
-        if (createGround) CreateGround();
     }
 
     void Update()
@@ -270,24 +264,6 @@ public class FlockingDemo : MonoBehaviour
         Material m = new Material(sh);
         m.color = color;
         return m;
-    }
-
-    void SetupCamera()
-    {
-        Camera cam = Camera.main;
-        if (cam == null) return;
-        cam.transform.position = cameraPosition;
-        cam.transform.LookAt(areaCenter);
-    }
-
-    void CreateGround()
-    {
-        GameObject g = GameObject.CreatePrimitive(PrimitiveType.Plane);
-        g.name = "Ground";
-        Destroy(g.GetComponent<Collider>());
-        g.transform.SetParent(transform);
-        g.transform.position = areaCenter - new Vector3(0f, areaSize.y * 0.5f + 1f, 0f);
-        g.transform.localScale = new Vector3(8f, 1f, 8f);
     }
 
     void OnDrawGizmos()
